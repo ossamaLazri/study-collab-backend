@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: studycollab-backend
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "daphne studycollab.asgi:application --port $PORT --bind 0.0.0.0"
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: DJANGO_SETTINGS_MODULE
+        value: studycollab.production_settings
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+    autoDeploy: false
+
+  - type: redis
+    name: studycollab-redis
+    plan: free
+    maxmemoryPolicy: allkeys-lru
+
+databases:
+  - name: studycollab-db
+    plan: free
+    databaseName: studycollab
+    user: studycollab_user

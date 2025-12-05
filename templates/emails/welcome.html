@@ -1,0 +1,52 @@
+{% extends 'emails/base_email.html' %}
+
+{% block title %}Bienvenue sur StudyCollab{% endblock %}
+
+{% block content %}
+<span class="emoji">🎉</span>
+<h1 class="email-title">Bienvenue sur StudyCollab !</h1>
+
+<div class="email-text">
+    Bonjour <strong>{{ user.first_name }}</strong>,
+</div>
+
+<div class="email-text">
+    Félicitations ! Votre compte StudyCollab a été créé avec succès. Nous sommes ravis de vous accueillir dans notre communauté de collaboration étudiante.
+</div>
+
+<div class="info-box success">
+    <strong>🎓 Votre compte est maintenant actif !</strong><br>
+    Vous pouvez commencer à créer des projets, collaborer avec vos camarades et gérer vos tâches de manière efficace.
+</div>
+
+<div class="email-text">
+    <strong>Voici ce que vous pouvez faire maintenant :</strong>
+</div>
+
+<ul style="margin: 20px 0; padding-left: 20px; color: #4b5563;">
+    <li style="margin-bottom: 8px;">📋 Créer votre premier projet</li>
+    <li style="margin-bottom: 8px;">👥 Inviter des membres à rejoindre vos projets</li>
+    <li style="margin-bottom: 8px;">✅ Organiser vos tâches avec notre tableau Kanban</li>
+    <li style="margin-bottom: 8px;">💬 Collaborer en temps réel avec votre équipe</li>
+</ul>
+
+<div style="text-align: center; margin: 30px 0;">
+    <a href="{{ frontend_url }}" class="btn">
+        🚀 Commencer à utiliser StudyCollab
+    </a>
+</div>
+
+<div class="info-box">
+    <strong>💡 Conseil de démarrage :</strong><br>
+    Commencez par compléter votre profil en ajoutant votre spécialité et votre université. Cela aidera vos camarades à mieux vous connaître !
+</div>
+
+<div class="email-text">
+    Si vous avez des questions ou besoin d'aide, n'hésitez pas à nous contacter. Notre équipe est là pour vous accompagner dans votre parcours étudiant.
+</div>
+
+<div class="email-text">
+    Bonne collaboration !<br>
+    <strong>L'équipe StudyCollab</strong>
+</div>
+{% endblock %}

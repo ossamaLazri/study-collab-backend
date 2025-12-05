@@ -1,0 +1,68 @@
+{% extends 'emails/base_email.html' %}
+
+{% block title %}Tâche assignée - {{ task.title }}{% endblock %}
+
+{% block content %}
+<span class="emoji">🎯</span>
+<h1 class="email-title">Une tâche vous a été assignée !</h1>
+
+<div class="email-text">
+    Bonjour <strong>{{ assigned_user.first_name }}</strong>,
+</div>
+
+<div class="email-text">
+    <strong>{{ assigned_by.get_full_name }}</strong> vous a assigné une nouvelle tâche dans le projet <span class="highlight">{{ task.project.title }}</span>.
+</div>
+
+<div class="project-card">
+    <div class="project-title">🎯 {{ task.title }}</div>
+    <div class="project-description">{{ task.description|default:"Aucune description fournie" }}</div>
+    <div style="margin-top: 15px; font-size: 14px; color: #6b7280;">
+        <strong>Projet :</strong> {{ task.project.title }}<br>
+        <strong>Priorité :</strong> 
+        <span class="highlight" style="
+            {% if task.priority == 'urgent' %}background-color: #fee2e2; color: #991b1b;
+            {% elif task.priority == 'high' %}background-color: #fed7aa; color: #9a3412;
+            {% elif task.priority == 'medium' %}background-color: #dbeafe; color: #1e40af;
+            {% else %}background-color: #f3f4f6; color: #374151;{% endif %}
+        ">{{ task.get_priority_display }}</span><br>
+        {% if task.due_date %}
+        <strong>⏰ Date limite :</strong> {{ task.due_date|date:"d F Y" }}
+        {% endif %}
+    </div>
+</div>
+
+{% if task.priority == 'urgent' %}
+<div class="info-box warning">
+    <strong>🚨 Tâche urgente !</strong><br>
+    Cette tâche a une priorité élevée et nécessite votre attention immédiate.
+</div>
+{% endif %}
+
+<div class="email-text">
+    <strong>Prochaines étapes :</strong>
+</div>
+
+<ul style="margin: 20px 0; padding-left: 20px; color: #4b5563;">
+    <li style="margin-bottom: 8px;">📖 Lire attentivement la description de la tâche</li>
+    <li style="margin-bottom: 8px;">🚀 Commencer le travail et mettre le statut à "En cours"</li>
+    <li style="margin-bottom: 8px;">💬 Communiquer avec l'équipe si vous avez des questions</li>
+    <li style="margin-bottom: 8px;">✅ Marquer comme "Terminé" une fois achevée</li>
+</ul>
+
+<div style="text-align: center; margin: 30px 0;">
+    <a href="{{ task_url }}" class="btn">
+        🎯 Commencer la tâche
+    </a>
+</div>
+
+<div class="info-box">
+    <strong>💡 Conseil :</strong><br>
+    N'hésitez pas à ajouter des commentaires pour tenir l'équipe informée de votre progression ou poser des questions si quelque chose n'est pas clair.
+</div>
+
+<div class="email-text">
+    Bonne chance avec votre nouvelle tâche !<br>
+    <strong>L'équipe StudyCollab</strong>
+</div>
+{% endblock %}

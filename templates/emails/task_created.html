@@ -1,0 +1,66 @@
+{% extends 'emails/base_email.html' %}
+
+{% block title %}Nouvelle tâche créée - {{ task.title }}{% endblock %}
+
+{% block content %}
+<span class="emoji">📋</span>
+<h1 class="email-title">Nouvelle tâche créée dans votre projet !</h1>
+
+<div class="email-text">
+    Bonjour <strong>{{ user.first_name }}</strong>,
+</div>
+
+<div class="email-text">
+    <strong>{{ task.created_by.get_full_name }}</strong> a créé une nouvelle tâche dans le projet <span class="highlight">{{ task.project.title }}</span>.
+</div>
+
+<div class="project-card">
+    <div class="project-title">✅ {{ task.title }}</div>
+    <div class="project-description">{{ task.description|default:"Aucune description fournie" }}</div>
+    <div style="margin-top: 15px; font-size: 14px; color: #6b7280;">
+        <strong>Projet :</strong> {{ task.project.title }}<br>
+        <strong>Assigné à :</strong> {% if task.assigned_to %}{{ task.assigned_to.get_full_name }}{% else %}Non assigné{% endif %}<br>
+        <strong>Priorité :</strong> 
+        <span class="highlight" style="
+            {% if task.priority == 'urgent' %}background-color: #fee2e2; color: #991b1b;
+            {% elif task.priority == 'high' %}background-color: #fed7aa; color: #9a3412;
+            {% elif task.priority == 'medium' %}background-color: #dbeafe; color: #1e40af;
+            {% else %}background-color: #f3f4f6; color: #374151;{% endif %}
+        ">{{ task.get_priority_display }}</span><br>
+        <strong>Statut :</strong> {{ task.get_status_display }}<br>
+        {% if task.due_date %}
+        <strong>Date limite :</strong> {{ task.due_date|date:"d F Y" }}
+        {% endif %}
+    </div>
+</div>
+
+{% if task.assigned_to == user %}
+<div class="info-box success">
+    <strong>🎯 Cette tâche vous est assignée !</strong><br>
+    N'oubliez pas de commencer à travailler dessus et de mettre à jour son statut au fur et à mesure de votre progression.
+</div>
+{% else %}
+<div class="info-box">
+    <strong>👥 Travail d'équipe !</strong><br>
+    Cette tâche fait partie de votre projet collaboratif. Vous pouvez suivre son avancement et aider si nécessaire.
+</div>
+{% endif %}
+
+<div style="text-align: center; margin: 30px 0;">
+    <a href="{{ task_url }}" class="btn">
+        📋 Voir la tâche
+    </a>
+    <a href="{{ project_url }}" class="btn" style="margin-left: 10px; background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);">
+        📚 Voir le projet
+    </a>
+</div>
+
+<div class="email-text">
+    Vous recevez cet e-mail car vous êtes membre du projet <strong>{{ task.project.title }}</strong>. Vous pouvez modifier vos préférences de notification dans votre profil.
+</div>
+
+<div class="email-text">
+    Bonne collaboration !<br>
+    <strong>L'équipe StudyCollab</strong>
+</div>
+{% endblock %}

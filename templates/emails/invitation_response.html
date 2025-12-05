@@ -1,0 +1,75 @@
+{% extends 'emails/base_email.html' %}
+
+{% block title %}{% if invitation_accepted %}Invitation acceptée{% else %}Invitation déclinée{% endif %} - {{ project.title }}{% endblock %}
+
+{% block content %}
+<span class="emoji">{% if invitation_accepted %}🎉{% else %}😔{% endif %}</span>
+<h1 class="email-title">
+    {% if invitation_accepted %}
+        Excellente nouvelle ! Votre invitation a été acceptée
+    {% else %}
+        Invitation déclinée pour votre projet
+    {% endif %}
+</h1>
+
+<div class="email-text">
+    Bonjour <strong>{{ project_owner.first_name }}</strong>,
+</div>
+
+<div class="email-text">
+    {% if invitation_accepted %}
+        <strong>{{ responding_user.get_full_name }}</strong> a accepté votre invitation à rejoindre le projet <span class="highlight">{{ project.title }}</span> !
+    {% else %}
+        <strong>{{ responding_user.get_full_name }}</strong> a décliné votre invitation pour le projet <span class="highlight">{{ project.title }}</span>.
+    {% endif %}
+</div>
+
+<div class="project-card">
+    <div class="project-title">📚 {{ project.title }}</div>
+    <div class="project-description">{{ project.description }}</div>
+    <div style="margin-top: 15px; font-size: 14px; color: #6b7280;">
+        {% if invitation_accepted %}
+            <strong>✅ Nouveau membre :</strong> {{ responding_user.get_full_name }}<br>
+            <strong>🎯 Rôle :</strong> <span class="highlight">{{ role_display }}</span><br>
+            <strong>📅 Date d'acceptation :</strong> {{ invitation.updated_at|date:"d F Y à H:i" }}
+        {% else %}
+            <strong>❌ Invitation déclinée par :</strong> {{ responding_user.get_full_name }}<br>
+            <strong>📅 Date de décision :</strong> {{ invitation.updated_at|date:"d F Y à H:i" }}
+        {% endif %}
+    </div>
+</div>
+
+{% if invitation_accepted %}
+<div class="info-box success">
+    <strong>🚀 Prochaines étapes :</strong><br>
+    {{ responding_user.get_full_name }} peut maintenant accéder au projet, voir les tâches et commencer à collaborer avec l'équipe.
+</div>
+
+<div style="text-align: center; margin: 30px 0;">
+    <a href="{{ project_url }}" class="btn">
+        🎯 Gérer le projet
+    </a>
+</div>
+
+{% else %}
+<div class="info-box">
+    <strong>💭 Pas de souci !</strong><br>
+    Il peut y avoir de nombreuses raisons pour lesquelles quelqu'un décline une invitation. N'hésitez pas à inviter d'autres personnes qui pourraient être intéressées par votre projet.
+</div>
+
+<div style="text-align: center; margin: 30px 0;">
+    <a href="{{ project_url }}" class="btn" style="background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);">
+        🔄 Inviter d'autres personnes
+    </a>
+</div>
+{% endif %}
+
+<div class="email-text">
+    {% if invitation_accepted %}
+        Félicitations pour votre équipe qui s'agrandit !<br>
+    {% else %}
+        Bonne chance pour la suite de votre projet !<br>
+    {% endif %}
+    <strong>L'équipe StudyCollab</strong>
+</div>
+{% endblock %}
